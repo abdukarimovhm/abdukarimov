@@ -35,7 +35,18 @@
   const sum = (a) => a.reduce((s, v) => s + v, 0);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const narrow = () => window.innerWidth <= 760;
-  const labelWidth = () => (narrow() ? 112 : 220);
+  const labelWidth = () => (narrow() ? 150 : 220);
+  // On phones, cap a row label at ~2 lines: shorten at a word boundary, the tooltip has the full name.
+  const clip = (v, n = 34) => (v.length > n ? v.slice(0, n - 1).replace(/[\s,&]+\S*$/, "") + "\u2026" : v);
+  // Row labels: truncate on desktop (full name in the tooltip), wrap to two lines on phones.
+  const catLabel = () => ({
+    width: labelWidth(),
+    overflow: narrow() ? "break" : "truncate",
+    formatter: narrow() ? (v) => clip(v) : undefined,
+    lineHeight: 13,
+    fontSize: narrow() ? 11 : 12,
+    color: C.ink,
+  });
   const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 
   function merge(a, b) {
@@ -102,7 +113,7 @@
     const lo = Math.min(...xs);
     const hi = Math.max(...xs);
     const span = hi - lo || 0.1;
-    const step = span > 0.6 ? 0.2 : span > 0.25 ? 0.1 : span > 0.1 ? 0.05 : 0.02;
+    const step = (span > 0.6 ? 0.2 : span > 0.25 ? 0.1 : span > 0.1 ? 0.05 : 0.02) * (narrow() ? 2 : 1);
     const xmin = Math.floor((lo - span * 0.05) / step) * step;
     const xmax = Math.ceil((hi + span * 0.05) / step) * step;
     const series = [];
@@ -156,7 +167,7 @@
       }),
       yAxis: catAxis(
         items.map((d) => d.label),
-        { inverse: true, axisLine: { show: false }, axisLabel: { width: labelWidth(), overflow: "truncate", color: C.ink } }
+        { inverse: true, axisLine: { show: false }, axisLabel: catLabel() }
       ),
       series,
     });
@@ -167,10 +178,10 @@
     return base({
       grid: { right: 52, bottom: xName ? 34 : 8 },
       tooltip: { trigger: "item", formatter: (p) => tipFn(items[p.dataIndex]) },
-      xAxis: valAxis({ splitNumber: 4, name: xName, nameLocation: "middle", nameGap: 28, axisLabel: { formatter: axisFmt } }),
+      xAxis: valAxis({ splitNumber: narrow() ? 3 : 4, name: xName, nameLocation: "middle", nameGap: 28, axisLabel: { formatter: axisFmt } }),
       yAxis: catAxis(
         items.map((d) => d.label),
-        { inverse: true, axisLabel: { width: labelWidth(), overflow: "truncate", color: C.ink } }
+        { inverse: true, axisLabel: catLabel() }
       ),
       series: [
         {
@@ -352,7 +363,7 @@
           items: by("change").map((c) => ({ ...c, value: c.change, lo: c.change - 1.96 * c.change_se, hi: c.change + 1.96 * c.change_se })),
           ref: D.funnel.pooled,
           refLabel: `pooled ${signed(D.funnel.pooled)}`,
-          xName: "Score change after the rebuttal (95% CI)",
+          xName: narrow() ? "Score change (95% CI)" : "Score change after the rebuttal (95% CI)",
           axisFmt: (v) => signed(v, 2),
           tipFn: countryTip,
         });
@@ -361,7 +372,7 @@
         items: top.map((c) => ({ ...c, value: c.share })),
         axisFmt: (v) => pct(v, 0),
         labelFmt: (v) => pct(v, 1),
-        xName: `Share of the ${nf(D.meta.matched)} matched papers`,
+        xName: narrow() ? "Share of matched papers" : `Share of the ${nf(D.meta.matched)} matched papers`,
         tipFn: countryTip,
       });
     },
@@ -474,14 +485,14 @@
         },
         xAxis: valAxis({
           min: 1.95,
-          max: 2.32,
-          splitNumber: 4,
+          max: 2.35,
+          interval: narrow() ? 0.1 : 0.05,
           name: "Mean review rating (1–4)",
           nameLocation: "middle",
           nameGap: 28,
           axisLabel: { formatter: (v) => v.toFixed(2) },
         }),
-        yAxis: catAxis(cats, { inverse: true, axisLabel: { width: labelWidth(), overflow: "truncate", color: C.ink } }),
+        yAxis: catAxis(cats, { inverse: true, axisLabel: catLabel() }),
         series: [
           { type: "bar", stack: "w", silent: true, tooltip: { show: false }, data: off, itemStyle: { color: "transparent" }, barMaxWidth: 24 },
           {
@@ -516,10 +527,12 @@
           ],
         });
       }
-      const cats = ["Rated 1", "Rated 2", "Rated 3", "Rated 4", "All"];
+      // A review rated 4 cannot be raised, so this view shows ratings 1-3 and the overall rate.
+      const pick = (a) => [a[0], a[1], a[2], a[4]];
+      const cats = ["Rated 1", "Rated 2", "Rated 3", "All"];
       const S = [
-        { name: "Joined the discussion", color: C.s1, data: D.raised.engaged },
-        { name: "Stayed silent", color: C.s2, data: D.raised.silent },
+        { name: "Joined the discussion", color: C.s1, data: pick(D.raised.engaged) },
+        { name: "Stayed silent", color: C.s2, data: pick(D.raised.silent) },
       ];
       return base({
         legend: LEGEND,
@@ -542,7 +555,7 @@
           barGap: "12%",
           data: s.data,
           itemStyle: { color: s.color, borderRadius: [4, 4, 0, 0] },
-          label: { show: true, position: "top", color: C.soft, fontSize: 11.5, formatter: (p) => (p.dataIndex === 4 ? pct(p.value, 0) : "") },
+          label: { show: true, position: "top", color: C.soft, fontSize: 11.5, formatter: (p) => (p.dataIndex === 3 ? pct(p.value, 0) : "") },
         })),
       });
     },
@@ -574,6 +587,8 @@
 
     withdrawal(D) {
       const A = D.areas;
+      const xs = A.map((a) => a.initial);
+      const midX = (Math.min(...xs) + Math.max(...xs)) / 2;
       const top3 = new Set(
         A.slice()
           .sort((a, b) => b.withdrawn - a.withdrawn)
@@ -596,6 +611,7 @@
         xAxis: valAxis({
           scale: true,
           splitNumber: 4,
+          interval: narrow() ? 0.1 : undefined,
           name: "Average initial score",
           nameLocation: "middle",
           nameGap: 28,
@@ -608,7 +624,14 @@
             data: A.map((a) => ({
               value: [a.initial, a.withdrawn],
               symbolSize: Math.max(9, Math.sqrt(a.n) * 0.45),
-              label: { show: top3.has(a.name) && !narrow(), formatter: a.short, position: "right", color: C.ink, fontSize: 11.5 },
+              label: {
+                show: top3.has(a.name) && !narrow(),
+                formatter: a.short,
+                // dots in the right half label to their left so the text stays inside the chart
+                position: a.initial > midX ? "left" : "right",
+                color: C.ink,
+                fontSize: 11.5,
+              },
             })),
             itemStyle: { color: C.s1, opacity: 0.8, borderColor: C.surface, borderWidth: 2 },
             emphasis: { scale: 1.15, itemStyle: { opacity: 1 } },
@@ -634,7 +657,7 @@
           .map((r) => ({ ...r, value: r.change, lo: r.change - 1.96 * r.change_se, hi: r.change + 1.96 * r.change_se })),
         ref: D.funnel.pooled,
         refLabel: `pooled ${signed(D.funnel.pooled)}`,
-        xName: "Score change after the rebuttal (95% CI)",
+        xName: narrow() ? "Score change (95% CI)" : "Score change after the rebuttal (95% CI)",
         axisFmt: (v) => signed(v, 2),
         tipFn: countryTip,
       });
@@ -712,7 +735,7 @@
       }
       return base({
         legend: merge(LEGEND, { data: ["Institutions", "95% band", "Bonferroni band"] }),
-        grid: { top: 62, bottom: 34, right: 24 },
+        grid: { top: narrow() ? 58 : 62, bottom: 34, right: 24 },
         tooltip: {
           trigger: "item",
           formatter: (p) => {
@@ -740,7 +763,8 @@
         yAxis: valAxis({
           scale: true,
           splitNumber: 5,
-          name: "Score change",
+          // On phones the legend wraps onto two lines, so the axis title is dropped there.
+          name: narrow() ? undefined : "Score change",
           nameTextStyle: { align: "left" },
           axisLabel: { formatter: (v) => signed(v, 2) },
         }),
