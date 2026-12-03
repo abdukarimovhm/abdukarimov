@@ -5,7 +5,7 @@ date: 2026-12-01
 description: "Three posters and an interactive look at 125,304 ICLR 2027 reviews: how papers scored, where they came from, and what the rebuttal actually changed."
 tags: machine-learning peer-review data-analysis
 categories: research
-thumbnail: assets/img/iclr2027/cover.jpg
+thumbnail: assets/img/iclr2027/cover-thumb.jpg
 ---
 {%- assign img = '/assets/img/iclr2027/' | relative_url -%}
 {%- assign pdf = '/assets/pdf/iclr2027/' | relative_url -%}
@@ -19,7 +19,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
 <meta name="description" content="{{ page.description }}">
 <meta property="og:title" content="ICLR 2027 Peer Review in Numbers">
 <meta property="og:description" content="{{ page.description }}">
-<meta property="og:image" content="{{ page.thumbnail | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/iclr2027/cover.jpg' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}">
 <script>document.documentElement.classList.add("js");</script>
@@ -64,7 +64,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
   .uline{width:78px;height:5px;background:var(--accent);border-radius:2px;margin:0 0 22px}
   .subtitle{font-style:italic;color:var(--accent-ink);font-size:21px;line-height:1.5;margin:0 0 30px}
   .meta{font-size:14px;color:var(--soft);margin:-14px 0 30px}
-  h2{font-family:var(--head);font-weight:800;font-size:34px;line-height:1.15;letter-spacing:-.015em;margin:64px 0 6px}
+  h2{font-family:var(--head);font-weight:800;font-size:34px;line-height:1.15;letter-spacing:-.015em;margin:64px 0 12px}
   h2 .num{color:var(--accent);margin-right:10px}
   h3{font-family:var(--head);font-weight:700;font-size:21px;line-height:1.25;margin:0}
   p{margin:0 0 18px}
@@ -76,7 +76,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
 
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 34px}
   .kpi{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
-  .kpi .v{font-family:var(--head);font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.1}
+  .kpi .v{font-family:var(--head);font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
   .kpi .l{font-size:14px;color:var(--soft);line-height:1.4;margin-top:6px}
 
   .note{background:var(--tint);border-radius:12px;padding:18px 22px;margin:22px 0;font-size:15.5px}
@@ -114,7 +114,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .chips button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer;color:var(--soft)}
   .chips button[aria-pressed="true"]{border-color:#059669;color:var(--accent-ink);background:var(--tint)}
-  .rank-out{display:flex;align-items:baseline;gap:16px;background:var(--tint);border-radius:12px;padding:14px 18px;margin:0 0 6px}
+  .rank-out{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--tint);border-radius:12px;padding:16px 20px;margin:0 0 6px}
   .rank-big{font-family:var(--head);font-weight:800;font-size:40px;letter-spacing:-.02em;line-height:1;color:var(--accent-ink);min-width:3.6ch}
   .rank-text{font-size:15.5px;margin:0}
   .rank-note{font-size:13px;color:var(--soft);font-style:italic;margin:6px 2px 0;min-height:1em}
@@ -153,7 +153,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
   .poster .frame a{border:0;display:block}
   .poster .frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;pointer-events:none;
     background:linear-gradient(to bottom,rgba(247,246,243,0),var(--paper))}
-  .poster .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:-22px;position:relative;z-index:1;justify-content:center}
+  .poster .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:center}
   .btn{display:inline-block;font-family:var(--head);font-weight:700;font-size:14.5px;padding:9px 18px;border-radius:999px;
     border:1px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
   .btn.solid{background:#059669;border-color:#059669;color:#fff}
@@ -163,7 +163,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
   .finding{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px 26px 18px;margin:22px 0}
   .finding h3 .n{display:inline-block;min-width:30px;color:var(--accent)}
   .finding > p{font-size:16.5px;margin:10px 0 14px}
-  .finding .cardhead{margin:0}
+  .chart-tools{display:flex;justify-content:flex-end;margin:0 0 6px}
   .finding noscript img{border-radius:8px;margin:10px auto 0}
 
   .footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft);line-height:1.6}
@@ -181,7 +181,6 @@ thumbnail: assets/img/iclr2027/cover.jpg
     .chartcard,.finding{padding:16px 14px 14px}
     .chart{height:var(--hm,var(--h,320px))}
     .rank-controls{grid-template-columns:1fr}
-    .rank-out{flex-direction:column;gap:6px}
     .rank-big{font-size:32px}
     .poster .frame{max-height:480px}
     .opt{display:none}
@@ -208,7 +207,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
   <div class="kpis">
     <div class="kpi"><div class="v">40,544</div><div class="l">submissions under review</div></div>
     <div class="kpi"><div class="v">125,304</div><div class="l">reviews on a 1&ndash;4 scale</div></div>
-    <div class="kpi"><div class="v">2.06 &rarr; 2.28</div><div class="l">mean score, before and after the rebuttal</div></div>
+    <div class="kpi"><div class="v">+0.22</div><div class="l">mean score after the rebuttal (2.06 &rarr; 2.28)</div></div>
     <div class="kpi"><div class="v">6,127</div><div class="l">papers withdrawn (15.1%)</div></div>
   </div>
 
@@ -281,7 +280,7 @@ thumbnail: assets/img/iclr2027/cover.jpg
         <button type="button" data-value="top" aria-pressed="false">Share &ge; 2.67</button>
       </div>
     </div>
-    <div class="chart" data-chart="areas" style="--h:600px;--hm:620px" role="img" aria-label="Primary areas ranked by average initial score, from 1.92 for interpretability to 2.16 for generative models."></div>
+    <div class="chart" data-chart="areas" style="--h:600px;--hm:720px" role="img" aria-label="Primary areas ranked by average initial score, from 1.92 for interpretability to 2.16 for generative models."></div>
     <p class="cap">Hover an area for its median, middle half and full name.</p>
   </div>
 
@@ -424,28 +423,29 @@ thumbnail: assets/img/iclr2027/cover.jpg
   </div>
 
   <div class="finding">
-    <div class="cardhead">
-      <h3><span class="n">2.</span>Reviewers who joined the discussion raised about 6&times; as often</h3>
+    <h3><span class="n">2.</span>Reviewers who joined the discussion raised about 6&times; as often</h3>
+    <p>Reviewers who took part in the discussion raised their rating <strong>29%</strong> of the time, against <strong>5%</strong> for those who stayed silent, and the gap holds at every starting rating. Harsher reviewers took part less: 24% of reviewers who gave a 1 joined the discussion, against 46% of those who gave a 3. This is a correlation, not proof that talking causes raises.</p>
+    <div class="chart-tools">
       <div class="toggles needs-js" data-for="raised" role="group" aria-label="View">
         <button type="button" data-value="raise" aria-pressed="true">Raise rate</button>
         <button type="button" data-value="joined" aria-pressed="false">Who joined</button>
       </div>
     </div>
-    <p>Reviewers who took part in the discussion raised their rating <strong>29%</strong> of the time, against <strong>5%</strong> for those who stayed silent, and the gap holds at every starting rating. Harsher reviewers took part less: 24% of reviewers who gave a 1 joined the discussion, against 46% of those who gave a 3. This is a correlation, not proof that talking causes raises.</p>
     <div class="chart" data-chart="raised" data-fallback="{{ img }}fig2-engagement.png" style="--h:320px" role="img" aria-label="Share of reviews raised by starting rating: reviewers who joined the discussion raised 29% of the time, silent reviewers 5%."></div>
+    <p class="cap needs-js">The raise rate leaves out reviews rated 4, which can&rsquo;t go any higher.</p>
     <noscript><img src="{{ img }}fig2-engagement.png" width="995" height="498" alt="Bar chart: share of reviews raised by starting rating, for reviewers who joined the discussion and those who did not"></noscript>
   </div>
 
   <div class="finding">
-    <div class="cardhead">
-      <h3><span class="n">3.</span>The rebuttal effect really differs by research area</h3>
+    <h3><span class="n">3.</span>The rebuttal effect really differs by research area</h3>
+    <p>Score change ranges from <strong>+0.13</strong> (neurosymbolic &amp; hybrid AI) to <strong>+0.20</strong> (generative models). That spread is far wider than chance would produce (heterogeneity test p &asymp; 2&times;10<sup>&minus;13</sup>).</p>
+    <div class="chart-tools">
       <div class="toggles needs-js" data-for="areaChange" role="group" aria-label="Sort areas">
         <button type="button" data-value="change" aria-pressed="true">By change</button>
         <button type="button" data-value="name" aria-pressed="false">A&ndash;Z</button>
       </div>
     </div>
-    <p>Score change ranges from <strong>+0.13</strong> (neurosymbolic &amp; hybrid AI) to <strong>+0.20</strong> (generative models). That spread is far wider than chance would produce (heterogeneity test p &asymp; 2&times;10<sup>&minus;13</sup>).</p>
-    <div class="chart" data-chart="areaChange" data-fallback="{{ img }}fig3-area-change.png" style="--h:600px;--hm:620px" role="img" aria-label="Score change after the rebuttal by primary area with 95% confidence intervals, from +0.13 to +0.20."></div>
+    <div class="chart" data-chart="areaChange" data-fallback="{{ img }}fig3-area-change.png" style="--h:600px;--hm:720px" role="img" aria-label="Score change after the rebuttal by primary area with 95% confidence intervals, from +0.13 to +0.20."></div>
     <noscript><img src="{{ img }}fig3-area-change.png" width="1411" height="923" alt="Dot plot: mean score change after the rebuttal for each of 21 primary areas, with confidence intervals"></noscript>
   </div>
 
@@ -458,14 +458,14 @@ thumbnail: assets/img/iclr2027/cover.jpg
   </div>
 
   <div class="finding">
-    <div class="cardhead">
-      <h3><span class="n">5.</span>Every country got about the same boost</h3>
+    <h3><span class="n">5.</span>Every country got about the same boost</h3>
+    <p>Among the 15 countries with at least 50 open papers, score change spans only +0.17 to +0.22, which is consistent with one shared bump (p = 0.73). Withdrawal rates do differ: <strong>15%</strong> for China against 8&ndash;10% for the US, UK and Germany.</p>
+    <div class="chart-tools">
       <div class="toggles needs-js" data-for="countryChange" role="group" aria-label="Country metric">
         <button type="button" data-value="change" aria-pressed="true">Score change</button>
         <button type="button" data-value="withdrawn" aria-pressed="false">Withdrawn</button>
       </div>
     </div>
-    <p>Among the 15 countries with at least 50 open papers, score change spans only +0.17 to +0.22, which is consistent with one shared bump (p = 0.73). Withdrawal rates do differ: <strong>15%</strong> for China against 8&ndash;10% for the US, UK and Germany.</p>
     <div class="chart" data-chart="countryChange" style="--h:460px;--hm:480px" role="img" aria-label="Score change after the rebuttal for the 15 countries with at least 50 open papers, all between +0.17 and +0.22."></div>
   </div>
 
