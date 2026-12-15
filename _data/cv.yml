@@ -64,6 +64,17 @@ cv:
           - Led multiple university course projects, managing technical direction, collaboration, and delivery.
 
     Projects:
+      - name: Awesome Stats — Visual Statistics + Python & pandas
+        summary: >
+          Open-source interactive scrollytelling platform teaching core statistics through draggable
+          D3.js visualizations synced directly with runnable pandas, NumPy, and SciPy code in the
+          browser (Pyodide WebAssembly), plus companion Jupyter notebooks and CSV datasets. Built
+          with SvelteKit 5, D3.js, and Tailwind CSS v4.
+        highlights:
+          - "Live app: https://abdukarimovhm.github.io/awesome_stats/"
+          - "Source & notebooks: https://github.com/abdukarimovhm/awesome_stats"
+          - "Published interactive essays on Descriptive Statistics and the Central Limit Theorem, with 6 CSV datasets, 2 Colab-ready notebooks, and 5 additional lessons on the roadmap."
+
       - name: chrt.app — AI-assisted BI
         summary: >
           AI-assisted business-intelligence app that lets technical and non-technical users explore

@@ -148,3 +148,273 @@ table.table a {
 .social .contact-icons a[title="Rss icon"] i::before {
   content: "\f09e";
 }
+
+/* ---- Featured "Currently Building" card (homepage) ---- */
+.featured-build {
+  clear: both;
+  margin-top: 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.featured-build > h2 {
+  margin-bottom: 0.9rem;
+}
+
+.featured-build-card {
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  padding: 1.35rem 1.45rem;
+  background: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-card-bg-color));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.featured-build-card:hover {
+  border-color: color-mix(in srgb, var(--global-theme-color) 45%, var(--global-divider-color));
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.08);
+}
+
+.featured-build-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.featured-build-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+
+.featured-build-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--global-theme-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--global-theme-color) 28%, transparent);
+}
+
+.featured-build-stack {
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.featured-build-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.featured-build-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+
+.featured-build-title a {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.featured-build-title a:hover {
+  color: var(--global-theme-color);
+}
+
+.featured-build-tagline {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--global-text-color-light);
+}
+
+.featured-build-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--global-text-color);
+}
+
+.featured-build-preview {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--global-divider-color);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.featured-build-preview:hover {
+  transform: translateY(-2px);
+  border-color: var(--global-theme-color);
+}
+
+.featured-build-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.featured-build-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  padding: 0.95rem 0;
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.featured-build-col-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  margin-bottom: 0.45rem;
+}
+
+.featured-build-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.featured-build-list li {
+  position: relative;
+  padding-left: 0.95rem;
+  margin-bottom: 0.38rem;
+}
+
+.featured-build-list li:last-child {
+  margin-bottom: 0;
+}
+
+.featured-build-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--global-theme-color);
+}
+
+.featured-build-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+}
+
+.featured-build-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.featured-build-btn:hover {
+  transform: translateY(-1px);
+}
+
+.featured-build-btn i {
+  font-size: 0.82rem;
+}
+
+.featured-build-btn-primary {
+  background: var(--global-theme-color);
+  color: var(--global-hover-text-color) !important;
+  border: 1px solid var(--global-theme-color);
+}
+
+.featured-build-btn-primary:hover {
+  background: var(--global-hover-color);
+  border-color: var(--global-hover-color);
+  color: var(--global-hover-text-color) !important;
+}
+
+.featured-build-btn-secondary {
+  background: transparent;
+  color: var(--global-text-color) !important;
+  border: 1px solid var(--global-divider-color);
+}
+
+.featured-build-btn-secondary:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color) !important;
+}
+
+.featured-build-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--global-text-color-light);
+  margin-left: auto;
+}
+
+.featured-build-link:hover {
+  color: var(--global-theme-color);
+}
+
+/* ---- Project detail action bar & status pills ---- */
+.project-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin: 1.1rem 0 1.6rem;
+}
+
+.project-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.project-badge-live {
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
+}
+
+.project-badge-planned {
+  color: var(--global-text-color-light);
+  background: var(--global-divider-color);
+}
+
+@media (max-width: 720px) {
+  .featured-build-body,
+  .featured-build-progress {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-build-link {
+    margin-left: 0;
+  }
+}

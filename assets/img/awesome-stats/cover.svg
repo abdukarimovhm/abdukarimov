@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Awesome Stats — Visual Explanations of Core Statistics with Python and pandas">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f8f5" />
+      <stop offset="68%" stop-color="#f4f6f5" />
+      <stop offset="100%" stop-color="#fdece6" />
+    </linearGradient>
+    <linearGradient id="curve-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fc6a49" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#fc6a49" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="iqr-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.28" />
+    </linearGradient>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1600" height="900" fill="url(#bg-warm)" />
+
+  <!-- Subtle editorial graph grid -->
+  <g stroke="#232f3e" stroke-opacity="0.055" stroke-width="1.5" stroke-dasharray="6 8">
+    <line x1="120" y1="0" x2="120" y2="900" />
+    <line x1="360" y1="0" x2="360" y2="900" />
+    <line x1="600" y1="0" x2="600" y2="900" />
+    <line x1="840" y1="0" x2="840" y2="900" />
+    <line x1="1080" y1="0" x2="1080" y2="900" />
+    <line x1="1320" y1="0" x2="1320" y2="900" />
+    <line x1="1560" y1="0" x2="1560" y2="900" />
+    <line x1="0" y1="150" x2="1600" y2="150" />
+    <line x1="0" y1="350" x2="1600" y2="350" />
+    <line x1="0" y1="550" x2="1600" y2="550" />
+    <line x1="0" y1="750" x2="1600" y2="750" />
+  </g>
+
+  <!-- Left column: Brand & pitch -->
+  <g transform="translate(96, 132)">
+    <!-- Logo icon -->
+    <g transform="translate(0, 6)">
+      <rect x="0" y="0" width="68" height="68" rx="6" fill="#ffffff" stroke="#232f3e" stroke-width="4" />
+      <rect x="11" y="38" width="8" height="19" rx="1.5" fill="#232f3e" />
+      <rect x="23" y="25" width="8" height="32" rx="1.5" fill="#232f3e" />
+      <rect x="35" y="13" width="8" height="44" rx="1.5" fill="#fc6a49" />
+      <rect x="47" y="31" width="8" height="26" rx="1.5" fill="#232f3e" />
+    </g>
+
+    <!-- Title -->
+    <text x="90" y="54" font-family="'Manrope', 'Inter', -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1" fill="#232f3e">
+      AWESOME ST<tspan fill="#fc6a49">AT</tspan>S
+    </text>
+
+    <!-- Coral highlight bar -->
+    <rect x="0" y="106" width="530" height="16" rx="3" fill="#fc6a49" fill-opacity="0.28" />
+    <text x="2" y="114" font-family="'Inter', -apple-system, sans-serif" font-size="28" font-weight="700" fill="#232f3e">
+      Visual Statistics + Python &amp; pandas
+    </text>
+
+    <text x="2" y="176" font-family="'Inter', -apple-system, sans-serif" font-size="22" font-weight="400" fill="#465464">
+      Interactive scrollytelling essays connecting
+    </text>
+    <text x="2" y="209" font-family="'Inter', -apple-system, sans-serif" font-size="22" font-weight="400" fill="#465464">
+      statistical intuition directly to live Python code.
+    </text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 266)" font-family="'SFMono-Regular', 'Menlo', 'Monaco', monospace" font-size="16" font-weight="600">
+      <rect x="0" y="0" width="152" height="40" rx="8" fill="#ffffff" stroke="#d5dde2" stroke-width="1.5" />
+      <circle cx="20" cy="20" r="5" fill="#10b981" />
+      <text x="34" y="25" fill="#232f3e">D3.js Labs</text>
+
+      <rect x="168" y="0" width="174" height="40" rx="8" fill="#ffffff" stroke="#d5dde2" stroke-width="1.5" />
+      <circle cx="188" cy="20" r="5" fill="#fc6a49" />
+      <text x="202" y="25" fill="#232f3e">Pyodide Live</text>
+
+      <rect x="358" y="0" width="170" height="40" rx="8" fill="#ffffff" stroke="#d5dde2" stroke-width="1.5" />
+      <circle cx="378" cy="20" r="5" fill="#007faa" />
+      <text x="392" y="25" fill="#232f3e">Jupyter+CSV</text>
+    </g>
+
+    <!-- Mini live code card -->
+    <g transform="translate(0, 354)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="560" height="232" rx="14" fill="#151d19" stroke="#26332d" stroke-width="2" />
+      <!-- Window dots -->
+      <circle cx="24" cy="24" r="6" fill="#fc6a49" />
+      <circle cx="44" cy="24" r="6" fill="#f59e0b" />
+      <circle cx="64" cy="24" r="6" fill="#10b981" />
+      <text x="536" y="29" text-anchor="end" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="13" fill="#8ea39a">
+        in-browser python (pyodide)
+      </text>
+      <line x1="0" y1="48" x2="560" y2="48" stroke="#24332c" stroke-width="1.5" />
+
+      <g font-family="'SFMono-Regular', 'Menlo', 'Monaco', monospace" font-size="16">
+        <text x="24" y="84" fill="#6ee7b7">import</text>
+        <text x="92" y="84" fill="#e6edea">pandas </text>
+        <text x="166" y="84" fill="#6ee7b7">as</text>
+        <text x="194" y="84" fill="#e6edea">pd</text>
+
+        <text x="24" y="116" fill="#e6edea">s = df[</text>
+        <text x="96" y="116" fill="#fbbf24">"salary_k"</text>
+        <text x="204" y="116" fill="#e6edea">]</text>
+
+        <text x="24" y="148" fill="#e6edea">s.agg([</text>
+        <text x="96" y="148" fill="#fbbf24">"mean"</text>
+        <text x="160" y="148" fill="#e6edea">, </text>
+        <text x="178" y="148" fill="#fbbf24">"median"</text>
+        <text x="262" y="148" fill="#e6edea">, </text>
+        <text x="280" y="148" fill="#fbbf24">"std"</text>
+        <text x="334" y="148" fill="#e6edea">])</text>
+
+        <rect x="20" y="168" width="520" height="44" rx="8" fill="#0e1512" />
+        <text x="34" y="195" fill="#34d399">mean: 118.4   median: 94.0   std: 62.7</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right column: Interactive Visual Stage Card -->
+  <g transform="translate(724, 108)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="780" height="684" rx="18" fill="#ffffff" stroke="#232f3e" stroke-width="3.5" />
+
+    <!-- Top toolbar -->
+    <line x1="0" y1="62" x2="780" y2="62" stroke="#e2e8f0" stroke-width="2" />
+    <circle cx="32" cy="31" r="7" fill="#fc6a49" />
+    <circle cx="56" cy="31" r="7" fill="#f59e0b" />
+    <circle cx="80" cy="31" r="7" fill="#232f3e" />
+    <text x="108" y="36" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="15" font-weight="600" fill="#475569">
+      interactive-lab / descriptive-statistics &amp; clt
+    </text>
+    <rect x="646" y="16" width="110" height="30" rx="15" fill="#e9f7f1" />
+    <circle cx="664" cy="31" r="4.5" fill="#10b981" />
+    <text x="676" y="36" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#047857">LIVE LAB</text>
+
+    <!-- Panel 1: Bell curve + Mean/Median shift -->
+    <g transform="translate(46, 94)">
+      <text x="0" y="16" font-family="'Manrope', 'Inter', sans-serif" font-size="18" font-weight="800" fill="#232f3e">
+        01 · DRAGGABLE OUTLIER &amp; DISTRIBUTION SHAPE
+      </text>
+      <text x="688" y="16" text-anchor="end" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="14" font-weight="600" fill="#007faa">
+        df.describe()
+      </text>
+
+      <!-- Subtle plot background -->
+      <rect x="0" y="32" width="688" height="252" rx="12" fill="#f8faf9" stroke="#e2e8f0" stroke-width="1.5" />
+
+      <!-- Dashed grid -->
+      <g stroke="#232f3e" stroke-opacity="0.08" stroke-dasharray="4 6">
+        <line x1="20" y1="88" x2="668" y2="88" />
+        <line x1="20" y1="142" x2="668" y2="142" />
+        <line x1="20" y1="196" x2="668" y2="196" />
+      </g>
+
+      <!-- Density curve -->
+      <path d="M 38 196 C 92 196, 134 66, 224 66 C 314 66, 360 192, 470 196 L 650 196" fill="url(#curve-fill)" stroke="#232f3e" stroke-width="3" />
+
+      <!-- Stacked dotplot cluster -->
+      <g fill="#f59e0b" stroke="#232f3e" stroke-width="1.6">
+        <circle cx="118" cy="186" r="8" />
+        <circle cx="144" cy="186" r="8" />
+        <circle cx="170" cy="186" r="8" />
+        <circle cx="170" cy="166" r="8" />
+        <circle cx="196" cy="186" r="8" />
+        <circle cx="196" cy="166" r="8" />
+        <circle cx="196" cy="146" r="8" />
+        <circle cx="222" cy="186" r="8" />
+        <circle cx="222" cy="166" r="8" />
+        <circle cx="222" cy="146" r="8" />
+        <circle cx="248" cy="186" r="8" />
+        <circle cx="248" cy="166" r="8" />
+        <circle cx="274" cy="186" r="8" />
+        <circle cx="300" cy="186" r="8" />
+      </g>
+
+      <!-- Median solid line -->
+      <line x1="210" y1="46" x2="210" y2="270" stroke="#007faa" stroke-width="3.2" />
+      <rect x="134" y="44" width="68" height="22" rx="4" fill="#007faa" />
+      <text x="168" y="59" text-anchor="middle" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="11" font-weight="700" fill="#ffffff">MEDIAN</text>
+
+      <!-- Mean dashed line pulled right -->
+      <line x1="286" y1="46" x2="286" y2="270" stroke="#df2a5d" stroke-width="3" stroke-dasharray="6 4" />
+      <rect x="294" y="44" width="56" height="22" rx="4" fill="#df2a5d" />
+      <text x="322" y="59" text-anchor="middle" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="11" font-weight="700" fill="#ffffff">MEAN</text>
+
+      <!-- Draggable outlier -->
+      <line x1="286" y1="186" x2="606" y2="186" stroke="#df2a5d" stroke-width="2.2" stroke-dasharray="6 4" />
+      <circle cx="606" cy="186" r="19" fill="#df2a5d" fill-opacity="0.16" />
+      <circle cx="606" cy="186" r="10.5" fill="#df2a5d" stroke="#232f3e" stroke-width="2" />
+      <text x="606" y="154" text-anchor="middle" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="12" font-weight="700" fill="#df2a5d">DRAG OUTLIER ↔</text>
+
+      <!-- Boxplot underneath -->
+      <line x1="118" y1="244" x2="316" y2="244" stroke="#232f3e" stroke-width="2.4" />
+      <line x1="118" y1="232" x2="118" y2="256" stroke="#232f3e" stroke-width="2.4" />
+      <line x1="316" y1="232" x2="316" y2="256" stroke="#232f3e" stroke-width="2.4" />
+      <rect x="166" y="226" width="96" height="36" rx="4" fill="url(#iqr-fill)" stroke="#232f3e" stroke-width="2.4" />
+      <line x1="210" y1="226" x2="210" y2="262" stroke="#007faa" stroke-width="3.6" />
+      <circle cx="606" cy="244" r="6" fill="#df2a5d" stroke="#232f3e" stroke-width="1.5" />
+    </g>
+
+    <!-- Panel 2: CLT Sampling Distribution -->
+    <g transform="translate(46, 412)">
+      <text x="0" y="16" font-family="'Manrope', 'Inter', sans-serif" font-size="18" font-weight="800" fill="#232f3e">
+        02 · CENTRAL LIMIT THEOREM PLAYGROUND
+      </text>
+      <text x="688" y="16" text-anchor="end" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="14" font-weight="600" fill="#0f766e">
+        n = 30 · 500 means
+      </text>
+
+      <rect x="0" y="32" width="688" height="202" rx="12" fill="#f8faf9" stroke="#e2e8f0" stroke-width="1.5" />
+
+      <!-- Left: Skewed Population -->
+      <text x="34" y="60" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="12" font-weight="700" fill="#64748b">SKEWED POPULATION</text>
+      <line x1="34" y1="204" x2="262" y2="204" stroke="#232f3e" stroke-width="2" />
+      <g fill="#f59e0b" fill-opacity="0.82" stroke="#232f3e" stroke-width="1.5">
+        <rect x="44" y="84" width="26" height="120" rx="2" />
+        <rect x="76" y="120" width="26" height="84" rx="2" />
+        <rect x="108" y="148" width="26" height="56" rx="2" />
+        <rect x="140" y="168" width="26" height="36" rx="2" />
+        <rect x="172" y="182" width="26" height="22" rx="2" />
+        <rect x="204" y="191" width="26" height="13" rx="2" />
+        <rect x="236" y="197" width="20" height="7" rx="2" />
+      </g>
+
+      <!-- Arrow -->
+      <g transform="translate(284, 134)">
+        <line x1="0" y1="0" x2="62" y2="0" stroke="#232f3e" stroke-width="3" />
+        <path d="M 52 -10 L 66 0 L 52 10" fill="none" stroke="#232f3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="33" y="-14" text-anchor="middle" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="12" font-weight="700" fill="#fc6a49">x̄ₙ</text>
+      </g>
+
+      <!-- Right: Normal Sampling Distribution -->
+      <text x="380" y="60" font-family="'SFMono-Regular', 'Menlo', monospace" font-size="12" font-weight="700" fill="#0f766e">SAMPLING DISTRIBUTION OF MEANS</text>
+      <line x1="378" y1="204" x2="656" y2="204" stroke="#232f3e" stroke-width="2" />
+      <g fill="#10b981" fill-opacity="0.34" stroke="#232f3e" stroke-width="1.5">
+        <rect x="404" y="186" width="26" height="18" rx="2" />
+        <rect x="434" y="156" width="26" height="48" rx="2" />
+        <rect x="464" y="114" width="26" height="90" rx="2" />
+        <rect x="494" y="84" width="26" height="120" rx="2" />
+        <rect x="524" y="108" width="26" height="96" rx="2" />
+        <rect x="554" y="148" width="26" height="56" rx="2" />
+        <rect x="584" y="182" width="26" height="22" rx="2" />
+      </g>
+      <path d="M 384 204 C 434 202, 466 80, 507 80 C 548 80, 580 202, 636 204" fill="none" stroke="#df2a5d" stroke-width="3.6" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

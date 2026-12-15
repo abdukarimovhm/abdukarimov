@@ -33,3 +33,61 @@ Over the past couple of years at HumbleBeeAI I've grown from Data Analyst to Hea
 I'm also an honours student in Integrated System Engineering at **Inha University** and a recipient of the Global Scholarship 2.
 
 Outside of work, I like writing — you'll find [tech notes and life thoughts on the blog](/blog/), and a [bookshelf](/books/) where I keep track of what I'm reading and what I made of it. Feel free to reach out.
+
+<section class="featured-build" aria-labelledby="currently-building-heading">
+  <h2 id="currently-building-heading"><a href="{{ '/projects/awesome-stats/' | relative_url }}" style="color: inherit">currently building</a></h2>
+  <div class="featured-build-card">
+    <div class="featured-build-top">
+      <span class="featured-build-status">
+        <span class="featured-build-dot" aria-hidden="true"></span>
+        Active Project · Open Source · Free to Use
+      </span>
+      <span class="featured-build-stack">SvelteKit · D3.js · Pyodide · pandas</span>
+    </div>
+    <div class="featured-build-body">
+      <div class="featured-build-copy">
+        <h3 class="featured-build-title">
+          <a href="https://abdukarimovhm.github.io/awesome_stats/" target="_blank" rel="external nofollow noopener">Awesome Stats</a>
+          <span class="featured-build-tagline">Visual Statistics + Python &amp; pandas</span>
+        </h3>
+        <p class="featured-build-desc">
+          Interactive scrollytelling essays — inspired by MLU-Explain and Seeing Theory — that pair draggable D3 visualizations directly with runnable <code>pandas</code>, <code>numpy</code>, and <code>scipy</code> code in your browser, plus companion Jupyter notebooks and CSV datasets.
+        </p>
+      </div>
+      <a class="featured-build-preview" href="https://abdukarimovhm.github.io/awesome_stats/" target="_blank" rel="external nofollow noopener" aria-label="Open Awesome Stats interactive web app">
+        <img src="{{ '/assets/img/awesome-stats/cover.svg' | relative_url }}" alt="Awesome Stats interactive descriptive statistics and central limit theorem preview" loading="lazy" />
+      </a>
+    </div>
+    <div class="featured-build-progress">
+      <div class="featured-build-col">
+        <div class="featured-build-col-label">Live now · Try in browser</div>
+        <ul class="featured-build-list">
+          <li>
+            <a href="https://abdukarimovhm.github.io/awesome_stats/articles/descriptive-statistics/" target="_blank" rel="external nofollow noopener"><strong>01. Descriptive Statistics</strong></a> — draggable outlier lab, Tukey fences &amp; <code>df.describe()</code>
+          </li>
+          <li>
+            <a href="https://abdukarimovhm.github.io/awesome_stats/articles/central-limit-theorem/" target="_blank" rel="external nofollow noopener"><strong>02. Central Limit Theorem</strong></a> — sampling playground &amp; SciPy normality checks
+          </li>
+        </ul>
+      </div>
+      <div class="featured-build-col">
+        <div class="featured-build-col-label">Built &amp; coming next</div>
+        <ul class="featured-build-list">
+          <li><strong>Zero-setup Python</strong> — in-browser Pyodide sandbox + 2 Colab-ready notebooks &amp; 6 CSV datasets</li>
+          <li><strong>5 lessons planned</strong> — A/B Testing, Confidence Intervals, Bootstrap, OLS Diagnostics, Simpson's Paradox</li>
+        </ul>
+      </div>
+    </div>
+    <div class="featured-build-actions">
+      <a class="featured-build-btn featured-build-btn-primary" href="https://abdukarimovhm.github.io/awesome_stats/" target="_blank" rel="external nofollow noopener">
+        Try Awesome Stats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+      <a class="featured-build-btn featured-build-btn-secondary" href="https://github.com/abdukarimovhm/awesome_stats" target="_blank" rel="external nofollow noopener">
+        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repo
+      </a>
+      <a class="featured-build-link" href="{{ '/projects/awesome-stats/' | relative_url }}">
+        See full breakdown →
+      </a>
+    </div>
+  </div>
+</section>
