@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Data Scientist @ <a href='#'>HumbleBeeAI</a> · Applied ML, Behavioral Biometrics & Fraud Detection · Incheon, South Korea
+subtitle: Data Scientist @ <a href="https://humblebee.ai" target="_blank" rel="external nofollow noopener">HumbleBeeAI</a> · Applied ML, Behavioral Biometrics &amp; Fraud Detection · Incheon, South Korea
 
 profile:
   align: right
@@ -26,13 +26,29 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Hi, I'm **Humoyunbek** — a Data Scientist at [HumbleBeeAI](#) in Incheon, South Korea, where I build applied machine-learning systems around **behavioral biometrics, fraud detection, and time-series & blockchain analytics**.
+Hi, I'm **Humoyunbek**, a Data Scientist at [HumbleBeeAI](https://humblebee.ai) in Incheon, South Korea. My work focuses on applied machine learning for **behavioral biometrics, fraud detection, and time-series & blockchain analytics**.
 
-Over the past couple of years at HumbleBeeAI I've grown from Data Analyst to Head of Data Science to Data Scientist — founding the data-science team, leading a group of seven, and shipping work like behavioral bot-detection pipelines (keystroke and mouse dynamics), on-chain fraud detection across Cronos and Ethereum, investor-churn prediction for fintech, and time-series forecasting for offshore engineering. I work mostly in Python, SQL, scikit-learn, LightGBM, and BigQuery.
+Over the last two years at HumbleBeeAI, I grew from Data Analyst to Head of Data Science (founding the department and leading a team of seven) and now focus hands-on as a Data Scientist. Day to day, I build and ship ML systems in Python, SQL, scikit-learn, LightGBM, and BigQuery.
 
-I'm also an honours student in Integrated System Engineering at **Inha University** and a recipient of the Global Scholarship 2.
+I'm also completing my honours degree in Integrated System Engineering at **Inha University** (Global Scholarship 2 recipient). Outside client work, I publish data analyses and research write-ups on [the blog](/blog/) and share open-source tools under [projects](/projects/).
 
-Outside of work, I like writing — you'll find [tech notes and life thoughts on the blog](/blog/), and a [bookshelf](/books/) where I keep track of what I'm reading and what I made of it. Feel free to reach out.
+<div class="focus-grid" aria-label="Core areas of work">
+  <div class="focus-card">
+    <div class="focus-card-kicker">01 · Fraud &amp; Biometrics</div>
+    <h3 class="focus-card-title">Behavioral &amp; On-Chain Detection</h3>
+    <p class="focus-card-body">Bot and macro-replay detection from keystroke and mouse dynamics, plus suspicious-wallet detection across Cronos and Ethereum.</p>
+  </div>
+  <div class="focus-card">
+    <div class="focus-card-kicker">02 · Forecasting &amp; Risk</div>
+    <h3 class="focus-card-title">Time-Series &amp; Fintech ML</h3>
+    <p class="focus-card-body">Investor churn models with walk-forward validation and money-at-risk rankings, plus offshore sensor tension forecasting.</p>
+  </div>
+  <div class="focus-card">
+    <div class="focus-card-kicker">03 · Research &amp; Leadership</div>
+    <h3 class="focus-card-title">Team Building &amp; Open Work</h3>
+    <p class="focus-card-body">Led a 7-person DS team, ran a 50-person university hackathon, co-authored an ACM UbiComp 2026 paper, and build interactive ML tools.</p>
+  </div>
+</div>
 
 <section class="featured-build" aria-labelledby="currently-building-heading">
   <h2 id="currently-building-heading"><a href="{{ '/projects/awesome-stats/' | relative_url }}" style="color: inherit">currently building</a></h2>
@@ -51,7 +67,7 @@ Outside of work, I like writing — you'll find [tech notes and life thoughts on
           <span class="featured-build-tagline">Visual Statistics + Python &amp; pandas</span>
         </h3>
         <p class="featured-build-desc">
-          Interactive scrollytelling essays — inspired by MLU-Explain and Seeing Theory — that pair draggable D3 visualizations directly with runnable <code>pandas</code>, <code>numpy</code>, and <code>scipy</code> code in your browser, plus companion Jupyter notebooks and CSV datasets.
+          Interactive scrollytelling essays inspired by MLU-Explain and Seeing Theory. Drag data points on live D3 charts and run synchronized <code>pandas</code>, <code>numpy</code>, and <code>scipy</code> code right in your browser, with companion Jupyter notebooks and CSV datasets.
         </p>
       </div>
       <a class="featured-build-preview" href="https://abdukarimovhm.github.io/awesome_stats/" target="_blank" rel="external nofollow noopener" aria-label="Open Awesome Stats interactive web app">
@@ -63,18 +79,18 @@ Outside of work, I like writing — you'll find [tech notes and life thoughts on
         <div class="featured-build-col-label">Live now · Try in browser</div>
         <ul class="featured-build-list">
           <li>
-            <a href="https://abdukarimovhm.github.io/awesome_stats/articles/descriptive-statistics/" target="_blank" rel="external nofollow noopener"><strong>01. Descriptive Statistics</strong></a> — draggable outlier lab, Tukey fences &amp; <code>df.describe()</code>
+            <a href="https://abdukarimovhm.github.io/awesome_stats/articles/descriptive-statistics/" target="_blank" rel="external nofollow noopener"><strong>01. Descriptive Statistics</strong></a>: draggable outlier lab, Tukey fences, and <code>df.describe()</code>
           </li>
           <li>
-            <a href="https://abdukarimovhm.github.io/awesome_stats/articles/central-limit-theorem/" target="_blank" rel="external nofollow noopener"><strong>02. Central Limit Theorem</strong></a> — sampling playground &amp; SciPy normality checks
+            <a href="https://abdukarimovhm.github.io/awesome_stats/articles/central-limit-theorem/" target="_blank" rel="external nofollow noopener"><strong>02. Central Limit Theorem</strong></a>: sampling playground and SciPy normality checks
           </li>
         </ul>
       </div>
       <div class="featured-build-col">
-        <div class="featured-build-col-label">Built &amp; coming next</div>
+        <div class="featured-build-col-label">Included &amp; next up</div>
         <ul class="featured-build-list">
-          <li><strong>Zero-setup Python</strong> — in-browser Pyodide sandbox + 2 Colab-ready notebooks &amp; 6 CSV datasets</li>
-          <li><strong>5 lessons planned</strong> — A/B Testing, Confidence Intervals, Bootstrap, OLS Diagnostics, Simpson's Paradox</li>
+          <li><strong>Zero-setup Python</strong>: in-browser Pyodide sandbox, 2 Colab-ready notebooks, and 6 CSV datasets</li>
+          <li><strong>5 lessons planned</strong>: A/B Testing, Confidence Intervals, Bootstrap, OLS Diagnostics, Simpson's Paradox</li>
         </ul>
       </div>
     </div>
