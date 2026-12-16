@@ -8,8 +8,8 @@ category: applied-ml
 ---
 
 <div class="project-cta-bar">
-  <a class="featured-build-btn featured-build-btn-primary" href="https://www.youtube.com/watch?v=AOY24_Z2qz4" target="_blank" rel="external nofollow noopener">
-    Watch Demo Video <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+  <a class="project-cta-link" href="https://www.youtube.com/watch?v=AOY24_Z2qz4" target="_blank" rel="external nofollow noopener">
+    <i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch Demo Video
   </a>
 </div>
 

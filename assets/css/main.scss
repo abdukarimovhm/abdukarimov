@@ -9,7 +9,7 @@
 
 /* Load gem-owned design tokens first (see al_folio_core). */
 @use "variables" with (
-  $max-content-width: {{ site.max_width | default:  "930px" }}
+  $max-content-width: {{ site.max_width | default: "760px" }}
 );
 
 /* Gem-owned partials (unchanged). */
@@ -28,59 +28,54 @@
 
 /* ===========================================================================
    Local customizations (Humoyunbek Abdukarimov)
-   Warm Paper & Terracotta editorial palette · Manrope + Inter typography.
-   These rules are emitted after all gem partials, so they win the cascade.
+   Classic minimal editorial aesthetic (huyenchip.com inspired):
+   Crisp white paper · Lora/Georgia serif · restrained link blue · generous whitespace.
    =========================================================================== */
 
-/* ---- Color tokens: light scheme (Warm Ivory Paper + Terracotta) ---- */
+/* ---- Color tokens: light scheme (crisp paper + classic ink & blue) ---- */
 :root {
-  --global-bg-color: #faf8f5;
+  --global-bg-color: #ffffff;
   --global-card-bg-color: #ffffff;
-  --global-code-bg-color: rgba(180, 83, 42, 0.065);
-  --global-text-color: #1c1917;
-  --global-text-color-light: #57534e;
-  --global-theme-color: #b4532a; /* refined burnt terracotta */
-  --global-hover-color: #923d1b;
-  --global-hover-text-color: #faf8f5;
-  --global-divider-color: rgba(28, 25, 23, 0.1);
-  --global-footer-bg-color: #f3efe9;
-  --global-footer-text-color: #57534e;
-  --global-footer-link-color: #1c1917;
-  --global-newsletter-bg-color: #ffffff;
-  --global-newsletter-text-color: #1c1917;
+  --global-code-bg-color: #f6f8fa;
+  --global-text-color: #222222;
+  --global-text-color-light: #6b7280;
+  --global-theme-color: #2563eb;
+  --global-hover-color: #1d4ed8;
+  --global-hover-text-color: #ffffff;
+  --global-divider-color: #ebebeb;
+  --global-footer-bg-color: #ffffff;
+  --global-footer-text-color: #6b7280;
+  --global-footer-link-color: #2563eb;
+  --global-newsletter-bg-color: #fafafa;
+  --global-newsletter-text-color: #222222;
 }
 
-/* ---- Color tokens: dark scheme (Warm Charcoal + Copper Terracotta) ---- */
+/* ---- Color tokens: dark scheme (clean neutral charcoal, no color tint) ---- */
 html[data-theme="dark"] {
-  --global-bg-color: #141210;
-  --global-card-bg-color: #1c1917;
-  --global-code-bg-color: #26211e;
-  --global-text-color: #f0ece6;
-  --global-text-color-light: #a8a29e;
-  --global-theme-color: #e07a52; /* warm copper for dark bg */
-  --global-hover-color: #f09a76;
-  --global-hover-text-color: #141210;
-  --global-divider-color: rgba(240, 236, 230, 0.1);
-  --global-footer-bg-color: #0f0d0c;
-  --global-footer-text-color: #a8a29e;
-  --global-footer-link-color: #f0ece6;
-  --global-newsletter-bg-color: #1c1917;
-  --global-newsletter-text-color: #f0ece6;
+  --global-bg-color: #161616;
+  --global-card-bg-color: #1d1d1d;
+  --global-code-bg-color: #222222;
+  --global-text-color: #e5e5e5;
+  --global-text-color-light: #9ca3af;
+  --global-theme-color: #60a5fa;
+  --global-hover-color: #93c5fd;
+  --global-hover-text-color: #111111;
+  --global-divider-color: rgba(255, 255, 255, 0.1);
+  --global-footer-bg-color: #161616;
+  --global-footer-text-color: #9ca3af;
+  --global-footer-link-color: #60a5fa;
+  --global-newsletter-bg-color: #1d1d1d;
+  --global-newsletter-text-color: #e5e5e5;
 }
 
-/* Subtle warm ambient top wash in dark mode. */
-html[data-theme="dark"] body {
-  background-image: radial-gradient(1100px 500px at 50% -10%, rgba(224, 122, 82, 0.065), transparent 70%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
-/* ---- Typography: Inter (body) + Manrope (headings) ---- */
+/* ---- Classic Serif Typography (Lora + Georgia fallback) ---- */
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
   font-weight: 400;
-  line-height: 1.7;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.78;
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -94,420 +89,261 @@ h6,
 .navbar-brand,
 .post-title,
 .card-title {
-  font-family: "Manrope", "Inter", sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.018em;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-/* Editorial navbar: subtle translucent glass + crisp hairline */
-.navbar {
-  background-color: color-mix(in srgb, var(--global-bg-color) 88%, transparent) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--global-divider-color);
+/* Quiet, clean page header */
+.post-header {
+  margin-bottom: 1.85rem;
 }
 
-/* Slightly nicer link underlines. */
+.post-header .post-title {
+  font-size: 2.15rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.post-header .post-title .font-weight-bold {
+  font-weight: 600;
+}
+
+.post-header .desc {
+  font-size: 0.96rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 0;
+}
+
+/* Clean section headings (News, Latest posts, Selected publications) */
+article > h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+  text-transform: capitalize;
+}
+
+article p {
+  margin-bottom: 1.15rem;
+}
+
+/* Clean, readable links — blue text, subtle underline on hover */
 a,
 table.table a {
-  text-underline-offset: 0.18em;
+  color: var(--global-theme-color);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
-/* Subtle refinement for project & content cards */
-.projects .card {
+a:hover,
+table.table a:hover {
+  color: var(--global-hover-color);
+  text-decoration: underline;
+}
+
+/* ---- Navbar: clean, quiet, single thin hairline ---- */
+.navbar {
+  background-color: var(--global-bg-color) !important;
+  border-bottom: 1px solid var(--global-divider-color);
+  box-shadow: none !important;
+  font-family: "Lora", Georgia, serif;
+}
+
+.navbar .navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.navbar .nav-link {
+  font-size: 0.96rem;
+  color: var(--global-text-color-light) !important;
+}
+
+.navbar .nav-item.active > .nav-link,
+.navbar .nav-link:hover {
+  color: var(--global-text-color) !important;
+  text-decoration: none;
+}
+
+/* ---- True 1:1 circular profile photo (never an oval/egg) ---- */
+.profile {
+  width: auto !important;
+  margin-left: 2rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.profile figure {
+  margin: 0;
+}
+
+.profile img.rounded-circle {
+  width: 210px !important;
+  height: 210px !important;
+  max-width: 210px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50% !important;
+  box-shadow: none !important;
   border: 1px solid var(--global-divider-color);
-  border-radius: 12px;
-  overflow: hidden;
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  display: block;
 }
 
-.projects .card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--global-theme-color) 42%, var(--global-divider-color));
-  box-shadow: 0 12px 26px rgba(28, 25, 23, 0.08);
+@media (max-width: 640px) {
+  .profile {
+    float: none !important;
+    margin: 0 auto 1.5rem !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  .profile img.rounded-circle {
+    width: 156px !important;
+    height: 156px !important;
+  }
 }
 
-html[data-theme="dark"] .projects .card:hover {
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+/* ---- News & Latest Posts tables: quiet editorial rows ---- */
+.news table.table th {
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  vertical-align: top;
 }
 
-/* ---- Social contact icons: refined rounded-square buttons ---- */
+.news table.table td {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  line-height: 1.6;
+}
+
+/* ---- Social section: understated muted icons, no boxed buttons ---- */
+.social {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
 .social .contact-icons {
-  font-size: 0; /* reset inherited 4rem sizing */
+  font-size: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-top: 0.5rem;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
 }
 
 .social .contact-icons a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  border: 1px solid var(--global-divider-color);
-  background: var(--global-card-bg-color);
-  transition:
-    transform 0.18s ease,
-    border-color 0.18s ease,
-    background-color 0.18s ease,
-    box-shadow 0.18s ease;
+  color: var(--global-text-color-light);
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .social .contact-icons a i {
-  font-size: 1.12rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
 .social .contact-icons a i::before {
   color: var(--global-text-color-light);
-  transition: color 0.18s ease;
-}
-
-.social .contact-icons a:hover {
-  transform: translateY(-2px);
-  border-color: var(--global-theme-color);
-  background: color-mix(in srgb, var(--global-theme-color) 10%, var(--global-card-bg-color));
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--global-theme-color) 16%, transparent);
-  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .social .contact-icons a:hover i::before {
   color: var(--global-theme-color);
 }
 
-/* Swap the boxy square-rss glyph for a cleaner rss mark. */
 .social .contact-icons a[title="Rss icon"] i::before {
   content: "\f09e";
 }
 
-/* ---- Homepage "What I Work On" focus strip ---- */
-.focus-grid {
-  clear: both;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 1.75rem 0 2rem;
-}
-
-.focus-card {
-  border: 1px solid var(--global-divider-color);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  background: var(--global-card-bg-color);
-  transition: border-color 0.18s ease;
-}
-
-.focus-card:hover {
-  border-color: color-mix(in srgb, var(--global-theme-color) 40%, var(--global-divider-color));
-}
-
-.focus-card-kicker {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--global-theme-color);
-  margin-bottom: 0.35rem;
-}
-
-.focus-card-title {
-  font-family: "Manrope", "Inter", sans-serif;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--global-text-color);
-  margin: 0 0 0.35rem;
-  line-height: 1.3;
-}
-
-.focus-card-body {
-  font-size: 0.86rem;
-  line-height: 1.55;
+.social .contact-note {
+  font-size: 0.88rem;
   color: var(--global-text-color-light);
-  margin: 0;
+  margin-top: 0.75rem;
 }
 
-/* ---- Featured "Currently Building" card (homepage) ---- */
-.featured-build {
-  clear: both;
-  margin-top: 1.85rem;
-  margin-bottom: 2rem;
-}
-
-.featured-build > h2 {
-  margin-bottom: 0.9rem;
-}
-
-.featured-build-card {
-  border: 1px solid var(--global-divider-color);
-  border-radius: 14px;
-  padding: 1.35rem 1.45rem;
-  background: color-mix(in srgb, var(--global-theme-color) 3.5%, var(--global-card-bg-color));
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.featured-build-card:hover {
-  border-color: color-mix(in srgb, var(--global-theme-color) 42%, var(--global-divider-color));
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--global-theme-color) 9%, transparent);
-}
-
-.featured-build-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.95rem;
-}
-
-.featured-build-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--global-theme-color);
-  background: color-mix(in srgb, var(--global-theme-color) 11%, transparent);
-  padding: 0.24rem 0.65rem;
-  border-radius: 999px;
-}
-
-.featured-build-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--global-theme-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--global-theme-color) 24%, transparent);
-}
-
-.featured-build-stack {
-  font-size: 0.78rem;
-  color: var(--global-text-color-light);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.featured-build-body {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 1.25rem;
-  align-items: center;
-  margin-bottom: 1.1rem;
-}
-
-.featured-build-title {
-  margin: 0 0 0.45rem;
-  font-size: 1.32rem;
-  line-height: 1.25;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 0.6rem;
-}
-
-.featured-build-title a {
-  color: var(--global-text-color);
-  text-decoration: none;
-}
-
-.featured-build-title a:hover {
-  color: var(--global-theme-color);
-}
-
-.featured-build-tagline {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--global-text-color-light);
-}
-
-.featured-build-desc {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--global-text-color);
-}
-
-.featured-build-preview {
-  display: block;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--global-divider-color);
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.featured-build-preview:hover {
-  transform: translateY(-2px);
-  border-color: var(--global-theme-color);
-}
-
-.featured-build-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.featured-build-progress {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem 1.25rem;
-  padding: 0.95rem 0;
-  margin-bottom: 1rem;
+/* ---- Footer: light hairline, clean text ---- */
+footer.fixed-bottom,
+footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  border-bottom: 1px solid var(--global-divider-color);
-}
-
-.featured-build-col-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--global-text-color-light);
-  margin-bottom: 0.45rem;
-}
-
-.featured-build-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.featured-build-list li {
-  position: relative;
-  padding-left: 0.95rem;
-  margin-bottom: 0.38rem;
-}
-
-.featured-build-list li:last-child {
-  margin-bottom: 0;
-}
-
-.featured-build-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.56em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--global-theme-color);
-}
-
-.featured-build-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 0.85rem;
-}
-
-.featured-build-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.48rem 0.98rem;
-  border-radius: 9px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none !important;
-  transition:
-    transform 0.16s ease,
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    color 0.16s ease;
-}
-
-.featured-build-btn:hover {
-  transform: translateY(-1px);
-}
-
-.featured-build-btn i {
   font-size: 0.82rem;
 }
 
-.featured-build-btn-primary {
-  background: var(--global-theme-color);
-  color: var(--global-hover-text-color) !important;
-  border: 1px solid var(--global-theme-color);
-}
-
-.featured-build-btn-primary:hover {
-  background: var(--global-hover-color);
-  border-color: var(--global-hover-color);
-  color: var(--global-hover-text-color) !important;
-}
-
-.featured-build-btn-secondary {
-  background: var(--global-card-bg-color);
-  color: var(--global-text-color) !important;
+/* ---- Projects page: clean understated cards ---- */
+.projects .card {
   border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
 }
 
-.featured-build-btn-secondary:hover {
+.projects .card:hover {
   border-color: var(--global-theme-color);
-  color: var(--global-theme-color) !important;
 }
 
-.featured-build-link {
-  font-size: 0.88rem;
-  font-weight: 500;
+.projects .card .card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.projects .card .card-text {
+  font-size: 0.92rem;
   color: var(--global-text-color-light);
-  margin-left: auto;
+  line-height: 1.6;
 }
 
-.featured-build-link:hover {
-  color: var(--global-theme-color);
-}
-
-/* ---- Project detail action bar & status pills ---- */
+/* ---- Simple inline action links & status badges on project detail pages ---- */
 .project-cta-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 0.85rem;
-  margin: 1.1rem 0 1.6rem;
+  gap: 0.65rem 1.25rem;
+  margin: 0.75rem 0 1.5rem;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 0.92rem;
+}
+
+.project-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
 }
 
 .project-badge {
   display: inline-block;
+  font-family: "Inter", -apple-system, sans-serif;
   font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
 .project-badge-live {
-  color: var(--global-theme-color);
-  background: color-mix(in srgb, var(--global-theme-color) 13%, transparent);
+  color: #166534;
+  background: #dcfce7;
+}
+
+html[data-theme="dark"] .project-badge-live {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.15);
 }
 
 .project-badge-planned {
   color: var(--global-text-color-light);
-  background: var(--global-divider-color);
-}
-
-@media (max-width: 720px) {
-  .focus-grid,
-  .featured-build-body,
-  .featured-build-progress {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-build-link {
-    margin-left: 0;
-  }
+  background: var(--global-code-bg-color);
 }

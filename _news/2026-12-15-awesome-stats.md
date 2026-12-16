@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Building [Awesome Stats](https://abdukarimovhm.github.io/awesome_stats/) — an open-source series of interactive visual statistics essays with runnable Python &amp; pandas in the browser (Pyodide) and companion Jupyter notebooks. The first two lessons are live to try, with five more on the way ([project details](/projects/awesome-stats/)).
+Launched the first two interactive lessons of [Awesome Stats](https://abdukarimovhm.github.io/awesome_stats/) — visual statistics essays with runnable Python &amp; pandas in the browser ([project notes](/projects/awesome-stats/)).

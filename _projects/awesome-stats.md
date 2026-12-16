@@ -9,10 +9,10 @@ github: https://github.com/abdukarimovhm/awesome_stats
 ---
 
 <div class="project-cta-bar">
-  <a class="featured-build-btn featured-build-btn-primary" href="https://abdukarimovhm.github.io/awesome_stats/" target="_blank" rel="external nofollow noopener">
-    Launch Awesome Stats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+  <a class="project-cta-link" href="https://abdukarimovhm.github.io/awesome_stats/" target="_blank" rel="external nofollow noopener">
+    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Launch Awesome Stats
   </a>
-  <a class="featured-build-btn featured-build-btn-secondary" href="https://github.com/abdukarimovhm/awesome_stats" target="_blank" rel="external nofollow noopener">
+  <a class="project-cta-link" href="https://github.com/abdukarimovhm/awesome_stats" target="_blank" rel="external nofollow noopener">
     <i class="fa-brands fa-github" aria-hidden="true"></i> Source &amp; Notebooks on GitHub
   </a>
 </div>
