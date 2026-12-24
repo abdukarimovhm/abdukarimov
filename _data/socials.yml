@@ -5,4 +5,5 @@ cv_pdf: /assets/pdf/cv.pdf # path to your CV PDF file
 email: abdukarimovhm@gmail.com # your email address
 github_username: abdukarimovhm # your GitHub username
 linkedin_username: humoyun-abdukarimov-a1835827b # your LinkedIn (the part after /in/)
+scholar_userid: O1K4prUAAAAJ # your Google Scholar ID
 rss_icon: true # comment this line to hide the RSS icon

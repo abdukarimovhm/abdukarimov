@@ -14,6 +14,8 @@ cv:
       username: abdukarimovhm
     - network: LinkedIn
       username: humoyun-abdukarimov-a1835827b
+    - network: Google Scholar
+      username: O1K4prUAAAAJ
 
   sections:
     Experience:
@@ -62,6 +64,15 @@ cv:
         highlights:
           - Recipient of the Global Scholarship 2 (SGCS), 2025-1.
           - Led multiple university course projects, managing technical direction, collaboration, and delivery.
+
+    Publications:
+      - title: Training-Free Few-Shot Personalization for Mobile Mood Inference with TabPFN
+        date: 2026-10
+        url: https://doi.org/10.1145/3798063.3842639
+        publisher: Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp Companion '26), ACM, pp. 2061–2065
+        summary: >
+          Panyu Zhang, Shohruh Shokulov, **Humoyunbek Abdukarimov**, Jumabek Alikhanov, Surjya Ghosh,
+          and Uichin Lee. DOI: [10.1145/3798063.3842639](https://doi.org/10.1145/3798063.3842639).
 
     Projects:
       - name: Awesome Stats — Visual Statistics + Python & pandas
