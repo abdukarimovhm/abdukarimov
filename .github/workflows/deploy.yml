@@ -55,6 +55,9 @@ on:
       - "!docs/FAQ.md"
       - "!docs/INSTALL.md"
       - "!README.md"
+  schedule:
+    # Rebuild automatically on Jan 1 each year to refresh the footer copyright year
+    - cron: "0 0 1 1 *"
   workflow_dispatch:
 
 permissions:
